@@ -1,0 +1,59 @@
+PYTHON=python3
+ENV_NAME=venv
+REQUIREMENTS=requirements.txt
+REQUIREMENTS_DEV=requirements-dev.txt
+
+# 1. Configuration de l'environnement
+setup:
+	@echo "Création de l'environnement virtuel et installation des dépendances..."
+	
+	@if [ -f $(REQUIREMENTS_DEV) ]; then $(ENV_NAME)/bin/pip install -r $(REQUIREMENTS_DEV); fi
+
+# 2. Qualité du code, formatage automatique du code, sécurité du code etc...
+format:
+	@echo "Formatage automatique (black)..."
+	@$(ENV_NAME)/bin/black .
+lint:
+	@echo "Linting (flake8)..."
+	-@$(PYTHON) -m flake8 main.py model_pipeline.py --exclude venv,__pycache__ --max-line-length=120
+security:
+	@echo "Analyse sécurité (bandit) et vérification dépendances (safety)..."
+	@$(ENV_NAME)/bin/bandit -r .
+	@if [ -f $(REQUIREMENTS) ]; then $(ENV_NAME)/bin/safety check -r $(REQUIREMENTS); else echo "Pas de requirements.txt pour safety."; fi
+
+# 3. Préparation des données
+data:
+	@echo "Préparation des données..." 
+	@$(ENV_NAME)/bin/python -c "from model_pipeline import load_and_prepare_pipeline; load_and_prepare_pipeline()"
+	@echo "=> Données préparées."
+
+# 4. Entraînement du modèle
+train:
+	@echo "Entraînement du modèle..."
+	@$(ENV_NAME)/bin/python main.py --mode train
+	@echo "=> Entraînement terminé."
+
+# 5. Tests unitaires
+test:
+	@echo "Exécution des tests..."
+	@$(ENV_NAME)/bin/pytest
+	@echo "=> Tests terminés."
+
+# 6. Déploiement du modèle
+deploy:
+	@echo "Déploiement du modèle..."
+	
+# 7. Démarrage du serveur Jupyter Notebook
+
+#execute all makefile
+all:
+	@echo "Executing full Makefile..."
+	@$(MAKE) setup
+	@$(MAKE) format
+	@$(MAKE) lint
+	@$(MAKE) security
+	@$(MAKE) data
+	@$(MAKE) train
+	@$(MAKE) test
+	@$(MAKE) delpoy
+	@echo "Execution done ✅ "

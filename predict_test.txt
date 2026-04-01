@@ -1,0 +1,21 @@
+{
+  "State": "TX",
+  "Account_Length": 128,
+  "Area_Code": 415,
+  "International_Plan": "No",
+  "Voice_Mail_Plan": "Yes",
+  "Number_Vmail_Messages": 25,
+  "Total_Day_Minutes": 265.1,
+  "Total_Day_Calls": 110,
+  "Total_Day_Charge": 45.07,
+  "Total_Eve_Minutes": 197.4,
+  "Total_Eve_Calls": 99,
+  "Total_Eve_Charge": 16.78,
+  "Total_Night_Minutes": 244.7,
+  "Total_Night_Calls": 91,
+  "Total_Night_Charge": 11.01,
+  "Total_Intl_Minutes": 10.0,
+  "Total_Intl_Calls": 3,
+  "Total_Intl_Charge": 2.7,
+  "Customer_Service_Calls": 1
+}
